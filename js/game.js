@@ -1042,3 +1042,15 @@ document.addEventListener('change',e=>{
   if(t.dataset&&t.dataset.br){(G.bsel[t.dataset.br]=G.bsel[t.dataset.br]||{}).r=t.value}
 });
 intro();
+
+/* write every time as numbers, anywhere in the game text (11:30, not "eleven-thirty") */
+(function(){
+  let busy=false;
+  function fix(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode())){const v=n.nodeValue,t=numTimes(v);if(t!==v)n.nodeValue=t}
+  }
+  const obs=new MutationObserver(()=>{if(busy)return;busy=true;try{fix(app)}finally{busy=false}});
+  obs.observe(app,{childList:true,subtree:true,characterData:true});
+  fix(app);
+})();
